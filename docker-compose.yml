@@ -1,0 +1,15 @@
+services:
+  lampa-mirror:
+    build: .
+    image: lampa-mx-mirror:latest
+    ports:
+      - "${PUBLISH_PORT:-8080}:80"
+    environment:
+      # Upstream host (without scheme)
+      MIRROR_UPSTREAM: ${MIRROR_UPSTREAM:-lampa.mx}
+      # Host header sent to origin (usually same as upstream)
+      MIRROR_HOST: ${MIRROR_HOST:-lampa.mx}
+      # http — works behind Cloudflare from many networks; https if your client supports origin TLS
+      MIRROR_SCHEME: ${MIRROR_SCHEME:-http}
+      # Docker embedded DNS for dynamic resolution in proxy_pass variables
+      NGINX_RESOLVER: ${NGINX_RESOLVER:-127.0.0.11}
