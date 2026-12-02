@@ -1,6 +1,9 @@
 services:
   torrserver:
-    image: ghcr.io/yourok/torrserver:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.torrserver
+    image: lampa-torrserver:MatriX.152
     restart: unless-stopped
     environment:
       TS_PORT: ${TORRSERVER_PORT:-8090}

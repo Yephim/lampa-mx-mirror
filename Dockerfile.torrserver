@@ -1,0 +1,4 @@
+FROM ghcr.io/yourok/torrserver:MatriX.152
+
+# Upstream tag still carries Alpine advisories that already have fixes.
+RUN apk upgrade --no-cache
