@@ -1,9 +1,27 @@
 services:
+  torrserver:
+    image: ghcr.io/yourok/torrserver:latest
+    restart: unless-stopped
+    environment:
+      TS_PORT: ${TORRSERVER_PORT:-8090}
+      TS_HTTPAUTH: "1"
+      TS_DONTKILL: "1"
+      TS_CONF_PATH: /opt/ts/config
+      TS_TORR_DIR: /opt/ts/torrents
+      TS_LOG_PATH: /opt/ts/log/torrserver.log
+      TS_RDB: ${TORRSERVER_RDB:-0}
+      TS_SEARCHWA: ${TORRSERVER_SEARCHWA:-0}
+    ports:
+      - "${TORRSERVER_PUBLISH_BIND:-0.0.0.0}:${TORRSERVER_PUBLISH_PORT:-8090}:${TORRSERVER_PORT:-8090}"
+    volumes:
+      - ./torrserver-data:/opt/ts
+
   lampa-mirror:
     build: .
     image: lampa-mx-mirror:latest
     ports:
-      - "${PUBLISH_PORT:-8080}:80"
+      # Bind all IPv4 interfaces so the service is reachable from LAN/WAN (not only localhost).
+      - "${PUBLISH_BIND:-0.0.0.0}:${PUBLISH_PORT:-8080}:80"
     environment:
       # Upstream host (without scheme)
       MIRROR_UPSTREAM: ${MIRROR_UPSTREAM:-lampa.mx}
